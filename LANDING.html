@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Infinite Horizon | Celestial Immersive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;700;800&amp;family=Inter:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#690005",
+                    "on-secondary-fixed": "#1b1b21",
+                    "inverse-primary": "#5c5d6c",
+                    "surface-variant": "#323441",
+                    "on-tertiary-container": "#8d7c67",
+                    "tertiary": "#d8c3ab",
+                    "surface-bright": "#373846",
+                    "surface-container": "#1d1f2b",
+                    "surface": "#11131f",
+                    "inverse-surface": "#e1e1f3",
+                    "on-primary": "#2e303d",
+                    "tertiary-fixed": "#f5dfc6",
+                    "tertiary-container": "#1d1305",
+                    "error-container": "#93000a",
+                    "inverse-on-surface": "#2e303d",
+                    "primary-fixed": "#e1e1f3",
+                    "primary": "#c5c5d6",
+                    "secondary-fixed": "#e3e1e9",
+                    "background": "#11131f",
+                    "on-tertiary": "#3b2e1d",
+                    "on-secondary-fixed-variant": "#46464c",
+                    "on-primary-fixed": "#191b27",
+                    "surface-container-high": "#272936",
+                    "on-secondary": "#303036",
+                    "secondary": "#c7c5cd",
+                    "outline-variant": "#46464c",
+                    "secondary-fixed-dim": "#c7c5cd",
+                    "on-primary-container": "#7d7e8d",
+                    "primary-container": "#121420",
+                    "on-surface": "#e1e1f3",
+                    "surface-container-highest": "#323441",
+                    "on-tertiary-fixed": "#241a0a",
+                    "on-tertiary-fixed-variant": "#524432",
+                    "surface-container-low": "#191b27",
+                    "on-error-container": "#ffdad6",
+                    "outline": "#919096",
+                    "on-secondary-container": "#bcbbc2",
+                    "tertiary-fixed-dim": "#d8c3ab",
+                    "error": "#ffb4ab",
+                    "secondary-container": "#4b4b51",
+                    "surface-container-lowest": "#0b0d19",
+                    "on-surface-variant": "#c7c5cc",
+                    "surface-dim": "#11131f",
+                    "on-background": "#e1e1f3",
+                    "surface-tint": "#c5c5d6",
+                    "primary-fixed-dim": "#c5c5d6",
+                    "on-primary-fixed-variant": "#444654"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Manrope"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #11131f; color: #e1e1f3; }
+        .horizon-divider {
+            height: 1px;
+            width: 100%;
+            background: linear-gradient(90deg, transparent 0%, #46464c 50%, transparent 100%);
+            opacity: 0.3;
+        }
+        .celestial-gradient {
+            background: linear-gradient(135deg, #c5c5d6 0%, #121420 100%);
+        }
+        .glass-panel {
+            background: rgba(29, 31, 43, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .card-hover {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .card-fade-in {
+            animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+        }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .nav-link {
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 0.25rem;
+        }
+        .nav-link.active {
+            color: #e1e1f3 !important;
+            border-bottom-color: #c5c5d6;
+        }
+        .nav-link:not(.active) {
+            color: rgba(225, 225, 243, 0.6);
+        }
+        .book-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .book-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(197, 197, 214, 0.4);
+        }
+        .book-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+        .book-btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(197, 197, 214, 0.4); }
+            50% { box-shadow: 0 0 20px 5px rgba(197, 197, 214, 0.2); }
+        }
+        .book-btn:hover {
+            animation: pulse-glow 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-tertiary selection:text-on-tertiary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#11131f]/80 backdrop-blur-xl">
+<div class="flex justify-between items-center px-12 py-6 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-bold tracking-tighter text-[#e1e1f3] font-headline">Celestial Immersive</div>
+<div class="hidden md:flex items-center space-x-10">
+<a class="nav-link font-manrope tracking-tight font-medium text-sm hover:text-[#c5c5d6]" href="#destinations">Destinations</a>
+<a class="nav-link font-manrope tracking-tight font-medium text-sm hover:text-[#c5c5d6] active" href="#retreats">Retreats</a>
+<a class="nav-link font-manrope tracking-tight font-medium text-sm hover:text-[#c5c5d6]" href="#calendar">Celestial Map</a>
+<a class="nav-link font-manrope tracking-tight font-medium text-sm hover:text-[#c5c5d6]" href="#">Journal</a>
+</div>
+<button class="book-btn bg-gradient-to-br from-primary to-primary-container text-on-primary px-6 py-2.5 rounded-md font-label text-xs uppercase tracking-widest font-bold">
+                Book a Stay
+            </button>
+</div>
+</nav>
+<main class="pt-32">
+<!-- Hero Section -->
+<section class="px-12 mb-32">
+<div class="max-w-screen-2xl mx-auto relative h-[819px] flex items-end pb-24 overflow-hidden rounded-xl">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="stunning wide angle view of the milky way galaxy over a dark desert horizon with deep blues and purples" src="dns-dgn-9wH624ALFQA-unsplash.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-4xl">
+<span class="font-label text-tertiary uppercase tracking-[0.3em] text-xs mb-6 block">Observing the Infinite</span>
+<h1 class="font-headline text-[5rem] font-extrabold leading-[0.95] tracking-tighter text-on-surface mb-8">
+                        The Universe <br/> <span class="text-primary/50">in Silence.</span>
+</h1>
+<p class="font-body text-xl text-on-surface-variant max-w-2xl leading-relaxed">
+                        A sanctuary designed for the celestial observer. Retreat into the deep dark of the desert and reconnect with the primordial light of distant stars.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Telescopic Tours & Celestial Wisdom -->
+<section id="destinations" class="px-12 mb-40">
+<div class="max-w-screen-2xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[700px]">
+<!-- Telescopic Tours -->
+<div class="md:col-span-8 bg-surface-container-low rounded-xl relative overflow-hidden group card-hover card-fade-in stagger-1">
+<img class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-700" data-alt="highly detailed close-up of a professional astronomical telescope lens reflecting the night sky in a dark observatory" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgLQQ156G8OIuRrr-xQYM-jcRZIuoh5Gia7NKcekDjrpybhsaP817HimnYZFlL4AFtO3fnP1ESe_VR1S-VYLhNhdUmoY26KeIAW8Pr9VQZ86h86Nqn2a_Z0y04LUBEUUKBFANUFsniMmgK0EDUqDqZKSmPORll4mR_RmTtuyNfXsDpruqjUSlSCPLidSh5E_Dt_-tefoZQ9WJPM7ZJKRF1q1jVmM5J9sgaerGivtWIXWhcRPMx8udpAE0eDfVBjfLd0y3Avvih7wDk"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-low to-transparent p-12 flex flex-col justify-end">
+<h3 class="font-headline text-3xl font-bold text-on-surface mb-4">Telescopic Tours</h3>
+<p class="text-on-surface-variant max-w-md mb-8">Guided journeys through the Messier catalog using our 24-inch Planewave observatory equipment.</p>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2 border border-outline-variant/30 text-primary font-label text-xs uppercase tracking-widest rounded-md hover:bg-surface-bright transition-colors">Explore Tours</button>
+</div>
+</div>
+</div>
+<!-- Celestial Wisdom -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<div class="flex-1 bg-surface-container-high rounded-xl p-10 flex flex-col justify-between card-hover card-fade-in stagger-2">
+<div class="flex flex-col gap-4">
+<span class="material-symbols-outlined text-tertiary text-4xl" data-icon="auto_awesome">auto_awesome</span>
+<h3 class="font-headline text-2xl font-bold">Celestial Wisdom</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Nightly lectures on cosmology, stellar evolution, and the history of human navigation by the stars.</p>
+</div>
+<a class="text-tertiary font-label text-xs uppercase tracking-widest flex items-center gap-2 group" href="#">
+                                Learn More <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="h-48 bg-tertiary-container rounded-xl overflow-hidden relative card-hover card-fade-in stagger-3">
+<img class="w-full h-full object-cover opacity-50 grayscale hover:grayscale-0 transition-all duration-500" data-alt="macro photograph of ancient star charts and maps with golden ink on dark weathered parchment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5sAEV9IhTNE6a5mFAZI5JQZqpvJJx_h1VpxAPu9rWlC2R31BQ5qW5Ci2Gifc_jeN6EejsQKYL2LoyeR4lx3mM3f68sR8W5ZMJWWV9wQw7MlFNvWMo-faI9snF1q9HASqmK_DQKMGK_zoBvHVV8UvYsDUIcZVOPEbh5B9QdIFGTjkZfnptpeM6eRZgph0sWYQegEXK7cx1pCTzC2SqIikT1hDgIOxaCaShx7_wEr_y0VAPojnLjTCeKpQ1pRdBZ7JpKJEnKmVWUX98"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-label text-tertiary-fixed text-[10px] uppercase tracking-[0.4em]">Ancient Cartography</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Horizon Divider -->
+<div class="horizon-divider mb-40"></div>
+<!-- Desert Sanctuary Section -->
+<section id="retreats" class="px-12 mb-40">
+<div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row items-center gap-24">
+<div class="w-full md:w-1/2 order-2 md:order-1">
+<div class="relative">
+<div class="aspect-[4/5] bg-surface-container-lowest rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="minimalist architectural desert cabin with large glass windows reflecting a starlit night sky and glowing warm interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJysRGGX0t_dOdGdcHodHNicn5ZVpImaSl80wOFqqZ03pnilc2q1bcUvNVILvoEz-3bi0FDQBRfS_vkHOeUWLZzOUuKlEFwv28yzpeQJ6mOH9wjn0yi7pYOg-FRxLFFppEhnEpkzfPIW8A3lOqwUyiHc-OyHfQC_HeoLuBjhq4Bn2Tbczp1i8zHj35Ty2J1RpEqedfZNR9yPRmNRNy0DFQeyyuNAEBU6Q_1exgtcZIi5FxQfRMWKd5-O2dmvlc0zsG1hA2f_AijIex"/>
+</div>
+<div class="absolute -bottom-12 -right-12 w-64 h-64 glass-panel rounded-xl p-8 hidden lg:block">
+<span class="font-label text-tertiary text-[10px] uppercase tracking-widest mb-4 block">Availability</span>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-xs">
+<span class="text-on-surface-variant">New Moon Phase</span>
+<span class="text-primary">Limited</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="text-on-surface-variant">Solstice Week</span>
+<span class="text-primary">Open</span>
+</div>
+<div class="w-full h-[1px] bg-outline-variant/20"></div>
+<button class="w-full text-[10px] uppercase tracking-tighter text-on-surface text-center font-bold">Check Calendar</button>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 order-1 md:order-2">
+<span class="font-label text-tertiary uppercase tracking-[0.3em] text-xs mb-6 block">The Living Space</span>
+<h2 class="font-headline text-5xl font-bold mb-8 leading-tight">Desert <br/> Sanctuary.</h2>
+<p class="font-body text-on-surface-variant mb-12 text-lg leading-relaxed">
+                        Our cabins are architectural echoes of the surrounding landscape. Minimalist, quiet, and featuring retractable roofs for private nocturnal observation from the comfort of your suite.
+                    </p>
+<ul class="space-y-6">
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="bed">bed</span>
+<div>
+<h4 class="font-headline font-bold text-on-surface">Retractable Ceilings</h4>
+<p class="text-sm text-on-surface-variant">Open your room to the cosmos with a silent, automated mechanism.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="ac_unit">ac_unit</span>
+<div>
+<h4 class="font-headline font-bold text-on-surface">Zero Light Pollution</h4>
+<p class="text-sm text-on-surface-variant">Located in a certified IDA International Dark Sky Park.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Experience Carousel Placeholder / Highlight -->
+<section id="calendar" class="bg-surface-container-lowest py-32">
+<div class="px-12 max-w-screen-2xl mx-auto text-center mb-16">
+<h2 class="font-headline text-4xl font-bold mb-4">The Celestial Calendar</h2>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Plan your arrival by the lunar cycles</p>
+</div>
+<div class="flex overflow-x-auto px-12 gap-6 pb-12 scrollbar-hide">
+<!-- Cycle Card 1 -->
+<div class="flex-shrink-0 w-80 group card-hover card-fade-in stagger-1">
+<div class="aspect-square rounded-xl bg-surface-container overflow-hidden mb-6 relative">
+<div class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-10 transition-opacity"></div>
+<img class="w-full h-full object-cover" data-alt="close-up of the moon in its new moon phase with only a sliver of light visible against a black sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPiN0iQBi-TZgyyCT85XWEOC9W4bdYLBCzDfCZZDEBC8z0G77In_TPdyQJupv0JTjYFyhg3yj1eeFhv_Dj-27NWYB-uOOeATQ3a0_KUBVP-tEpHY_SgFGdN34Kfne_tSDQNdVu9EDzpmmi-2nTw6HBOksyD15RvdIRdJsQ71mDZB0LAJlYl5UrqLKAQMwzRwXDwl8Xxa5IkayyctYhjpbvT3T6tZmQE_DWIwzVFuGfgfDhHjsuqORf5C05gG086ZfAPunP7llj-XeB"/>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1">New Moon Peak</h4>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest font-label">Best for Deep Space</p>
+</div>
+<!-- Cycle Card 2 -->
+<div class="flex-shrink-0 w-80 group card-hover card-fade-in stagger-2">
+<div class="aspect-square rounded-xl bg-surface-container overflow-hidden mb-6 relative">
+<div class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-10 transition-opacity"></div>
+<img class="w-full h-full object-cover" data-alt="vibrant colorful nebula with pink and blue gases swirling in deep space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6B37ZbubU3MOovpoZKAwmIVrWXDZRx5fmtizxrneqBW7ugB0N4PwrlcnGDtYYdwUiYJUQy5kj31zgjUD-tCi6pEBDdApXQOhAJqNNLaiUJN03Yo6F-BRviraCpH8xQ4lFNTFVZgeUwNHHzVPhsDxLI-mK8n1CaBDHit1DJ9Dw_cF8sMpkHOvvMX7hUu51pxF3HRrNs2Tuo5Cn5oJIuIOJE-PYzAukQ4jnWnB6X9ujgTuGDK-C-WGYgF8XODk2yF60slylbQFY-k15"/>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1">Nebula Season</h4>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest font-label">Best for Photography</p>
+</div>
+<!-- Cycle Card 3 -->
+<div class="flex-shrink-0 w-80 group card-hover card-fade-in stagger-3">
+<div class="aspect-square rounded-xl bg-surface-container overflow-hidden mb-6 relative">
+<div class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-10 transition-opacity"></div>
+<img class="w-full h-full object-cover" data-alt="meteor shower streaking across a dark blue starry night sky over mountain silhouettes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHpCxmuN_Y9WmL_YiQgvKIs5qo-O2EdiWDCqWLF5CFpWdm2pmozTrKnNOWV1t_JleIe7r7AWKTCg8gSJe5Q1lhThS_pzH7MVCJ19O9cSSviEc13VFB46LCZWLk7NrJD3ga8ClTKS4pD7xDlBmlDiBBKi_0s7HaZX1csK8EbPustUHjjBhu8pFCsoq74hfXj70JlDSwa5JLcJQyxzxsFfu2q9B2X0jR4sW5NMIul8MwEpzyC5MkzdWvLgihQnujPvrO0sFc6FHpfIR7"/>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1">Perseids Shower</h4>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest font-label">Best for Observations</p>
+</div>
+<!-- Cycle Card 4 -->
+<div class="flex-shrink-0 w-80 group card-hover card-fade-in stagger-4">
+<div class="aspect-square rounded-xl bg-surface-container overflow-hidden mb-6 relative">
+<div class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-10 transition-opacity"></div>
+<img class="w-full h-full object-cover" data-alt="silhouette of a person standing on a desert ridge pointing at the aurora borealis in the distance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCP4jDgqDWZkUityqLnwB0osrUDCrH84NTvcyO4HXnm7VyBIowQ1rXwt1A5dNrawMVarHqMkwgvFTCCJ8KfH1Llkpyck8yDOsqCC-vPI35HGDk2AIkW6udRRFUohBYEnZme07EFFIwfiNftmk7B4lIy788mkfnIMqw3KlwSnt4lfHwk0Blo1LJoHP890bOeMzfNhpWK0ntq7A-zQS6Pv4JGGf8nmnxwMvvkdHeOU88EHGrOBHFOFK0D27f5VypkPig_WSxmODVUqlk"/>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1">Winter Solstice</h4>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest font-label">Best for Long Exposure</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0b0d19] w-full py-16 px-12 border-t border-[#46464c]/15">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 w-full max-w-screen-2xl mx-auto">
+<div class="flex flex-col gap-2">
+<span class="font-manrope font-black text-lg text-[#e1e1f3]">Infinite Horizon</span>
+<p class="text-[#e1e1f3]/40 font-inter text-[10px] tracking-widest uppercase">© 2026 Celestial Immersive. All rights reserved. Crafted for the Celestial Observer.</p>
+</div>
+<div class="flex items-center gap-12">
+<a class="font-inter text-xs uppercase tracking-widest text-[#e1e1f3]/40 hover:text-[#d8c3ab] transition-colors duration-300" href="#">Privacy</a>
+<a class="font-inter text-xs uppercase tracking-widest text-[#e1e1f3]/40 hover:text-[#d8c3ab] transition-colors duration-300" href="#">Terms</a>
+<a class="font-inter text-xs uppercase tracking-widest text-[#e1e1f3]/40 hover:text-[#d8c3ab] transition-colors duration-300" href="#">Safety</a>
+<a class="font-inter text-xs uppercase tracking-widest text-[#e1e1f3]/40 hover:text-[#d8c3ab] transition-colors duration-300" href="#">Contact</a>
+</div>
+</div>
+</footer>
+<script>
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+</body></html>
