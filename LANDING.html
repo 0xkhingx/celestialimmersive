@@ -8,6 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;700;800&amp;family=Inter:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BJ+Cree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script id="tailwind-config">
       tailwind.config = {
         darkMode: "class",
@@ -87,7 +90,7 @@
             opacity: 0.3;
         }
         .celestial-gradient {
-            background: linear-gradient(135deg, #c5c5d6 0%, #121420 100%);
+            background: linear-gradient(135deg, #c5c5d6 0%, #ffffff 100%);
         }
         .glass-panel {
             background: rgba(29, 31, 43, 0.4);
@@ -120,9 +123,14 @@
         .stagger-3 { animation-delay: 0.3s; }
         .stagger-4 { animation-delay: 0.4s; }
         .nav-link {
-            transition: color 0.3s ease, border-bottom 0.3s ease;
+            transition: color 0.3s ease, border-bottom 0.3s ease, letter-spacing 0.3s ease;
             border-bottom: 1px solid transparent;
             padding-bottom: 0.25rem;
+            font-size: 0.9375rem;
+            letter-spacing: 0.02em;
+        }
+        .nav-link:hover {
+            letter-spacing: 0.05em;
         }
         .nav-link.active {
             color: #e1e1f3 !important;
@@ -169,12 +177,12 @@
 <!-- TopNavBar -->
 <nav class="fixed top-0 w-full z-50 bg-[#11131f]/80 backdrop-blur-xl">
 <div class="flex justify-between items-center px-12 py-6 max-w-screen-2xl mx-auto">
-<div class="text-2xl font-bold tracking-tighter text-[#e1e1f3] font-headline">Celestial Immersive</div>
+<div class="text-2xl font-bold tracking-tighter text-[#e1e1f3]" style="font-family: 'BJ+Cree', serif;">.cI</div>
 <div class="hidden md:flex items-center space-x-10">
-<a class="nav-link font-manrope tracking-tight font-medium text-sm hover:text-[#c5c5d6]" href="#destinations">Destinations</a>
-<a class="nav-link font-manrope tracking-tight font-medium text-sm hover:text-[#c5c5d6] active" href="#retreats">Retreats</a>
-<a class="nav-link font-manrope tracking-tight font-medium text-sm hover:text-[#c5c5d6]" href="#calendar">Celestial Map</a>
-<a class="nav-link font-manrope tracking-tight font-medium text-sm hover:text-[#c5c5d6]" href="#">Journal</a>
+<a class="nav-link font-manrope font-medium hover:text-[#c5c5d6]" href="#destinations">Destinations</a>
+<a class="nav-link font-manrope font-medium hover:text-[#c5c5d6] active" href="#retreats">Retreats</a>
+<a class="nav-link font-manrope font-medium hover:text-[#c5c5d6]" href="#calendar">Celestial Map</a>
+<a class="nav-link font-manrope font-medium hover:text-[#c5c5d6]" href="#">Journal</a>
 </div>
 <button class="book-btn bg-gradient-to-br from-primary to-primary-container text-on-primary px-6 py-2.5 rounded-md font-label text-xs uppercase tracking-widest font-bold">
                 Book a Stay
